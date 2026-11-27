@@ -25,3 +25,12 @@ windows-tools.zip
 .settings/
 /dist/
 /build/
+
+#Ignore claude settings
+.claude
+
+#Ignore IDEA settings
+.idea
+
+#Ignore docs
+doc
