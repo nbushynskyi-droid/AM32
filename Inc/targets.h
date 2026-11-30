@@ -637,6 +637,70 @@
 #define USE_HSE_BYPASS 0
 #endif
 
+#ifdef SKYREAPER_G431_CAN
+#define FIRMWARE_NAME "SKYREAPRCAN"
+#define FILE_NAME "SKYREAPER_G431_CAN"
+#define DRONECAN_SUPPORT 1
+#define DRONECAN_NODE_NAME "com.skyreaper.esc"
+// CAN termination pin on PB7, active high
+#define CAN_TERM_PIN GPIO_PORT_PIN(1, 7) // PB7
+#define CAN_TERM_POLARITY 1
+#define DEAD_TIME 80
+
+#define HARDWARE_GROUP_G4_D
+#define TARGET_STALL_PROTECTION_INTERVAL 20000
+#define USE_SERIAL_TELEMETRY
+#define VOLTAGE_ADC_PIN LL_GPIO_PIN_6
+#define VOLTAGE_ADC_PORT  GPIOA
+#define VOLTAGE_ADC_CHANNEL LL_ADC_CHANNEL_3
+
+#define CURRENT_ADC_PIN LL_GPIO_PIN_7
+#define CURRENT_ADC_PORT  GPIOA
+#define CURRENT_ADC_CHANNEL LL_ADC_CHANNEL_4
+
+// Thermistor channels. Only the one picked by TEMP_SENSOR_SELECT is sampled
+// (ADC1 rank 2), converted with its own table in Inc/ntc_tables.h, sent over
+// telemetry and used for the thermal limit. If it reads as disconnected, the
+// MCU internal temperature sensor is used instead (NTC_FALLBACK_TO_MCU_TEMP).
+#define TEMP_SENSOR_FET   1   // PB11, T_Fet,   ADC1_IN14
+#define TEMP_SENSOR_MOTOR 2   // PB12, T_Motor, ADC1_IN11
+#define TEMP_SENSOR_BATT  3   // PB0,  T_Batt,  ADC1_IN15
+
+#define TEMP_SENSOR_SELECT TEMP_SENSOR_FET
+
+#define NTC_ADC_PORT  GPIOB
+#if TEMP_SENSOR_SELECT == TEMP_SENSOR_FET
+#define NTC_ADC_PIN LL_GPIO_PIN_11
+#define NTC_ADC_CHANNEL LL_ADC_CHANNEL_14
+#elif TEMP_SENSOR_SELECT == TEMP_SENSOR_MOTOR
+#define NTC_ADC_PIN LL_GPIO_PIN_12
+#define NTC_ADC_CHANNEL LL_ADC_CHANNEL_11
+#elif TEMP_SENSOR_SELECT == TEMP_SENSOR_BATT
+#define NTC_ADC_PIN LL_GPIO_PIN_0
+#define NTC_ADC_CHANNEL LL_ADC_CHANNEL_15
+#else
+#error "SKYREAPER_G431_CAN: invalid TEMP_SENSOR_SELECT"
+#endif
+#define USE_NTC
+#define HAVE_CONVERT_TEMPERATURE
+#define NTC_FALLBACK_TO_MCU_TEMP
+
+#define USE_ADC_1_2
+#define MILLIVOLT_PER_AMP 5
+#define TARGET_VOLTAGE_DIVIDER 480
+#define NO_POLLING_START
+#define USE_PULSE_OUT
+#define RPM_PULSE_PORT GPIOB
+#define RPM_PULSE_PIN LL_GPIO_PIN_10
+#define USE_LED_STRIP
+#define WS2812_PIN LL_GPIO_PIN_8
+
+#define USE_HSE
+#undef HSE_VALUE
+#define HSE_VALUE 8000000
+#define USE_HSE_BYPASS 0
+#endif
+
 #ifdef GD32DEV_A_E230
 #define FIRMWARE_NAME "GD32 Dev A"
 #define FILE_NAME "GD32DEV_A_E230"

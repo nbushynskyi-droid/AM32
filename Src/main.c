@@ -447,6 +447,25 @@ uint16_t ADC_raw_volts;
 uint16_t ADC_raw_current;
 uint16_t ADC_raw_input;
 uint16_t ADC_raw_ntc;
+#ifdef NTC_FALLBACK_TO_MCU_TEMP
+#define NTC_RAW_MIN 64
+#define NTC_RAW_MAX 4031
+#define NTC_DETECT_SAMPLES 20
+uint8_t ntc_connected = 0;
+static uint8_t ntc_detect_count = 0;
+
+static uint8_t ntcSensorConnected(uint16_t raw)
+{
+    uint8_t valid = (raw > NTC_RAW_MIN) && (raw < NTC_RAW_MAX);
+    if (valid == ntc_connected) {
+        ntc_detect_count = 0;
+    } else if (++ntc_detect_count >= NTC_DETECT_SAMPLES) {
+        ntc_connected = valid;
+        ntc_detect_count = 0;
+    }
+    return ntc_connected;
+}
+#endif
 uint8_t PROCESS_ADC_FLAG = 0;
 volatile char send_telemetry = 0;
 char telemetry_done = 0;
@@ -2294,7 +2313,13 @@ if(zero_crosses < 5){
 #ifdef USE_ADC_1_2
           LL_ADC_REG_StartConversion(ADC2);
 #endif
-        #ifdef HAVE_CONVERT_TEMPERATURE
+        #if defined(HAVE_CONVERT_TEMPERATURE) && defined(NTC_FALLBACK_TO_MCU_TEMP)
+            if (ntcSensorConnected(ADC_raw_ntc)) {
+                converted_degrees = convertTemperature(ADC_raw_ntc);
+            } else {
+                converted_degrees = __LL_ADC_CALC_TEMPERATURE(3300, ADC_raw_temp, LL_ADC_RESOLUTION_12B);
+            }
+        #elif defined(HAVE_CONVERT_TEMPERATURE)
             converted_degrees = convertTemperature(ADC_raw_ntc);
         #else
             converted_degrees = __LL_ADC_CALC_TEMPERATURE(3300, ADC_raw_temp, LL_ADC_RESOLUTION_12B);

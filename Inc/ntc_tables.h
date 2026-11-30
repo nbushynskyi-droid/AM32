@@ -57,6 +57,48 @@ int NTC_table[65] = {            // 1k pullup 10k ntc
   26, 21, 15, 8, -1, -16, -31
 };
 #endif
+#ifdef SKYREAPER_G431_CAN
+// One table per thermistor; TEMP_SENSOR_SELECT (Inc/targets.h) picks which.
+// Regenerate with doc/hardware/gen_ntc_table.py from each part's R25, B and
+// fixed resistor. PLACEHOLDER: all three are currently 10k / B3950 / 10k to 3.3V.
+#if TEMP_SENSOR_SELECT == TEMP_SENSOR_FET
+// T_Fet (PB11) - PLACEHOLDER: NTC 10000 ohm @25C, B=3950, fixed 10000 ohm, NTC to GND
+int NTC_table[65] = {
+  200, 161, 129, 113, 102, 93, 87, 81, 76,
+  72, 68, 65, 62, 59, 57, 54, 52, 50,
+  48, 46, 44, 42, 40, 39, 37, 35, 34,
+  32, 31, 29, 28, 26, 25, 24, 22, 21,
+  19, 18, 17, 15, 14, 13, 11, 10, 8,
+  7, 5, 4, 2, 1, -1, -3, -5, -7,
+  -9, -11, -13, -16, -19, -22, -26, -30, -36,
+  -40, -40
+};
+#elif TEMP_SENSOR_SELECT == TEMP_SENSOR_MOTOR
+// T_Motor (PB12) - PLACEHOLDER: NTC 10000 ohm @25C, B=3950, fixed 10000 ohm, NTC to GND
+int NTC_table[65] = {
+  200, 161, 129, 113, 102, 93, 87, 81, 76,
+  72, 68, 65, 62, 59, 57, 54, 52, 50,
+  48, 46, 44, 42, 40, 39, 37, 35, 34,
+  32, 31, 29, 28, 26, 25, 24, 22, 21,
+  19, 18, 17, 15, 14, 13, 11, 10, 8,
+  7, 5, 4, 2, 1, -1, -3, -5, -7,
+  -9, -11, -13, -16, -19, -22, -26, -30, -36,
+  -40, -40
+};
+#elif TEMP_SENSOR_SELECT == TEMP_SENSOR_BATT
+// T_Batt (PB0) - PLACEHOLDER: NTC 10000 ohm @25C, B=3950, fixed 10000 ohm, NTC to GND
+int NTC_table[65] = {
+  200, 161, 129, 113, 102, 93, 87, 81, 76,
+  72, 68, 65, 62, 59, 57, 54, 52, 50,
+  48, 46, 44, 42, 40, 39, 37, 35, 34,
+  32, 31, 29, 28, 26, 25, 24, 22, 21,
+  19, 18, 17, 15, 14, 13, 11, 10, 8,
+  7, 5, 4, 2, 1, -1, -3, -5, -7,
+  -9, -11, -13, -16, -19, -22, -26, -30, -36,
+  -40, -40
+};
+#endif
+#endif
 #if defined(EPROPELLED_4in1_G431_CAN)
 int NTC_table[65] ={
   154,	133,	119,	108,	100,	93,		87,
